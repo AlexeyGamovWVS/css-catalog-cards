@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SONUS — аудиотехника для музыкантов</title>
+  <meta name="description" content="Наушники, мониторные колонки, ЦАП, микрофоны и аксессуары для работы со звуком. Восемь позиций, отобранных для длинных сессий.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0D12'/%3E%3Cpath d='M9 12v8M13 9v14M17 13v6M21 10.5v11M25 14v4' stroke='%2322D3EE' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Перейти к каталогу</a>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="#top" aria-label="SONUS — в начало страницы">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="40" height="40" focusable="false">
+            <rect x="0.5" y="0.5" width="39" height="39" rx="12" fill="url(#brandStroke)" fill-opacity="0.12" stroke="rgba(255,255,255,0.12)"></rect>
+            <path d="M11 15.5v9M15.5 12v16M20 16.5v7M24.5 13v14M29 16v8" fill="none" stroke="url(#brandGrad)" stroke-width="2" stroke-linecap="round"></path>
+            <defs>
+              <linearGradient id="brandGrad" x1="11" y1="12" x2="29" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#7C5CFF"></stop>
+                <stop offset="1" stop-color="#22D3EE"></stop>
+              </linearGradient>
+              <linearGradient id="brandStroke" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#7C5CFF"></stop>
+                <stop offset="1" stop-color="#22D3EE"></stop>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">SONUS</span>
+          <span class="brand__note">studio audio</span>
+        </span>
+      </a>
+
+      <nav class="filters" aria-label="Фильтр по категориям">
+        <div class="filters__track" id="filters" role="group" aria-label="Категории товаров"></div>
+      </nav>
+
+      <button class="cart" id="cart" type="button" aria-label="Корзина: товаров 0">
+        <svg class="cart__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M4 5.5h2.2l1.6 9.2a1.8 1.8 0 0 0 1.8 1.5h7.1a1.8 1.8 0 0 0 1.8-1.4L20 8.5H7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="10" cy="19" r="1.3" fill="currentColor"></circle>
+          <circle cx="17.4" cy="19" r="1.3" fill="currentColor"></circle>
+        </svg>
+        <span class="cart__count" id="cartCount" aria-live="polite" aria-atomic="true">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="shell hero__inner">
+        <div class="hero__headline">
+          <p class="eyebrow">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            Коллекция 26 · восемь позиций
+          </p>
+          <h1 class="hero__title" id="heroTitle">
+            Тишина,<br>
+            в&nbsp;которой<br>
+            <span class="hero__title-accent">слышно всё</span>
+          </h1>
+        </div>
+        <div class="hero__aside">
+          <p class="hero__lead">
+            Наушники, мониторы, ЦАП и микрофоны, отобранные для работы со звуком.
+            Без маркетингового шума — только то, что держит форму на длинной сессии.
+          </p>
+          <dl class="hero__meta">
+            <div class="hero__meta-item">
+              <dt>Позиций</dt>
+              <dd>08</dd>
+            </div>
+            <div class="hero__meta-item">
+              <dt>Категорий</dt>
+              <dd>04</dd>
+            </div>
+            <div class="hero__meta-item">
+              <dt>Гарантия</dt>
+              <dd>2 года</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <div class="hero__rule" aria-hidden="true"></div>
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalogTitle">
+      <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+      <div class="shell catalog__inner">
+        <div class="catalog__head">
+          <h2 class="catalog__title" id="catalogTitle">Каталог</h2>
+          <p class="catalog__count" id="catalogCount" aria-live="polite"></p>
+        </div>
+
+        <ul class="grid grid--skeleton" id="skeleton" aria-hidden="true">
+          <li class="skeleton"><span class="skeleton__art"></span><span class="skeleton__line skeleton__line--lg"></span><span class="skeleton__line"></span><span class="skeleton__line skeleton__line--sm"></span><span class="skeleton__foot"></span></li>
+          <li class="skeleton"><span class="skeleton__art"></span><span class="skeleton__line skeleton__line--lg"></span><span class="skeleton__line"></span><span class="skeleton__line skeleton__line--sm"></span><span class="skeleton__foot"></span></li>
+          <li class="skeleton"><span class="skeleton__art"></span><span class="skeleton__line skeleton__line--lg"></span><span class="skeleton__line"></span><span class="skeleton__line skeleton__line--sm"></span><span class="skeleton__foot"></span></li>
+          <li class="skeleton"><span class="skeleton__art"></span><span class="skeleton__line skeleton__line--lg"></span><span class="skeleton__line"></span><span class="skeleton__line skeleton__line--sm"></span><span class="skeleton__foot"></span></li>
+        </ul>
+
+        <ul class="grid" id="grid" role="list" aria-busy="true"></ul>
+        <p class="catalog__empty" id="empty" hidden>В этой категории пока пусто.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell site-footer__inner">
+      <p class="site-footer__brand">SONUS · studio audio</p>
+      <p class="site-footer__note">
+        Демонстрационный каталог. Данные товаров хранятся в <code>js/data.js</code>,
+        корзина — в памяти вкладки, без сетевых запросов.
+      </p>
+      <p class="site-footer__note site-footer__note--hint">
+        Проверка анимаций: включите «Уменьшить движение» в системе — всё содержимое
+        останется видимым, эффекты отключатся.
+      </p>
+    </div>
+  </footer>
+
+  <div class="cart-layer" id="cartLayer" hidden>
+    <div class="cart-layer__scrim" data-cart-close aria-hidden="true"></div>
+    <aside class="cart-panel" id="cartPanel" role="dialog" aria-modal="true"
+           aria-labelledby="cartPanelTitle" tabindex="-1">
+      <header class="cart-panel__head">
+        <div class="cart-panel__heading">
+          <p class="cart-panel__eyebrow">Ваш выбор</p>
+          <h2 class="cart-panel__title" id="cartPanelTitle">Корзина</h2>
+        </div>
+        <button class="cart-panel__close" type="button" data-cart-close aria-label="Закрыть корзину">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="cart-panel__body">
+        <p class="cart-panel__empty" id="cartEmpty">
+          Пока пусто. Добавьте позиции из каталога — они появятся здесь.
+        </p>
+        <ul class="cart-list" id="cartList" role="list"></ul>
+      </div>
+
+      <footer class="cart-panel__foot">
+        <div class="cart-total">
+          <span class="cart-total__label" id="cartTotalLabel">Итого · 0 позиций</span>
+          <span class="cart-total__value" id="cartTotal">0&nbsp;₽</span>
+        </div>
+        <p class="cart-panel__note" id="cartNote">
+          Демо-корзина: список хранится во вкладке, заказ оформляется в шоуруме.
+        </p>
+        <div class="cart-panel__actions">
+          <button class="cart-btn cart-btn--primary" type="button" id="cartCheckout">Оформить заказ</button>
+          <button class="cart-btn cart-btn--ghost" type="button" id="cartClear">Очистить</button>
+        </div>
+      </footer>
+    </aside>
+  </div>
+
+  <noscript>
+    <div class="noscript">
+      <p><strong>Для каталога нужен JavaScript.</strong> Он собирает карточки из локального
+      файла данных и ведёт корзину. Включите JS в браузере и обновите страницу — приложение
+      работает полностью офлайн.</p>
+    </div>
+  </noscript>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/render.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</body>
+</html>

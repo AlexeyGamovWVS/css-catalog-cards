@@ -1,0 +1,98 @@
+/* =====================================================================
+   SONUS — design tokens
+   Один источник истины: цвета, отступы, радиусы, тени, тайминги.
+   ===================================================================== */
+
+:root {
+  /* --- цвет ------------------------------------------------------- */
+  --bg: #0B0D12;
+  --bg-deep: #07080C;
+  --bg-elev: #0F121A;
+
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-strong: rgba(255, 255, 255, 0.06);
+  --surface-solid: #12151D;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-soft: rgba(255, 255, 255, 0.05);
+
+  --text: #F5F7FF;
+  --text-muted: #9AA3B8;
+  --text-dim: #6E7688;
+
+  --accent-1: #7C5CFF;
+  --accent-2: #22D3EE;
+  --accent-soft: rgba(124, 92, 255, 0.18);
+  --accent-line: rgba(34, 211, 238, 0.45);
+
+  --grad-accent: linear-gradient(120deg, var(--accent-1) 0%, var(--accent-2) 100%);
+  --grad-accent-soft: linear-gradient(120deg, rgba(124, 92, 255, 0.85), rgba(34, 211, 238, 0.85));
+  --grad-text: linear-gradient(100deg, #C9C2FF 0%, #9FE9FA 60%, #7C5CFF 100%);
+
+  --success: #7BE7C0;
+
+  /* --- типографика ------------------------------------------------ */
+  --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display",
+    "Segoe UI", "Helvetica Neue", "Noto Sans", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", "Roboto Mono",
+    Menlo, Consolas, monospace;
+
+  --fs-display: clamp(2.9rem, 1.4rem + 6.2vw, 6.4rem);
+  --fs-h2: clamp(1.75rem, 1.2rem + 2vw, 2.9rem);
+  --fs-h3: clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem);
+  --fs-lead: clamp(1rem, 0.94rem + 0.35vw, 1.14rem);
+  --fs-body: 0.95rem;
+  --fs-small: 0.8125rem;
+  --fs-micro: 0.6875rem;
+
+  --lh-tight: 0.94;
+  --lh-snug: 1.25;
+  --lh-body: 1.6;
+
+  --tracking-tight: -0.035em;
+  --tracking-snug: -0.02em;
+  --tracking-wide: 0.14em;
+
+  /* --- сетка отступов (кратно 8) ---------------------------------- */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-5: 40px;
+  --sp-6: 48px;
+  --sp-8: 64px;
+  --sp-10: 80px;
+  --sp-12: 96px;
+  --sp-16: 128px;
+
+  --maxw: 1240px;
+  --gutter: clamp(16px, 4vw, 40px);
+
+  /* --- радиусы ---------------------------------------------------- */
+  --r-lg: 20px;
+  --r-md: 14px;
+  --r-sm: 10px;
+  --r-pill: 999px;
+
+  /* --- тени ------------------------------------------------------- */
+  --shadow-rest: 0 1px 0 rgba(255, 255, 255, 0.03) inset,
+    0 18px 40px -28px rgba(0, 0, 0, 0.9);
+  --shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 34px 70px -34px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(124, 92, 255, 0.18);
+  --shadow-glow: 0 0 60px -18px rgba(124, 92, 255, 0.45);
+
+  /* --- движение --------------------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur: 320ms;
+  --dur-slow: 640ms;
+  --stagger: 70ms;
+
+  /* --- прочее ----------------------------------------------------- */
+  --blur: 12px;
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-2);
+}

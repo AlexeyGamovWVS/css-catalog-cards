@@ -1,0 +1,245 @@
+/* =====================================================================
+   SONUS — движение
+   Только transform / opacity / filter. Тайминги — из tokens.css.
+   ===================================================================== */
+
+/* ---------------------------------------------- 1. появление + stagger */
+/* Прячем карточку только если JS готов анимировать (класс на <html>). */
+.motion-ready .card {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(min(var(--i, 0), 3) * var(--stagger));
+  will-change: transform, opacity;
+}
+
+.motion-ready .card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.motion-ready .card.is-visible.is-settled {
+  will-change: auto;
+  transition-delay: 0ms;
+}
+
+/* ---------------------------------------------- 2. reveal для блоков */
+.motion-ready .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+.motion-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ----------------------------------------- 3. hover-хореография карточки */
+.card__cat,
+.card__name,
+.price,
+.add {
+  transition:
+    transform var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out);
+  transition-delay: 0ms;
+}
+
+.card:hover .card__cat {
+  transform: translateY(-2px);
+  transition-delay: 40ms;
+}
+
+.card:hover .card__name {
+  transform: translateY(-2px);
+  transition-delay: 40ms;
+}
+
+.card:hover .price {
+  transform: translateY(-2px);
+  transition-delay: 80ms;
+}
+
+.card:hover .add {
+  transition-delay: 120ms;
+}
+
+.card:hover .card__inner {
+  border-color: transparent;
+  box-shadow: var(--shadow-hover);
+}
+
+/* ------------------------------------------------------- 5. shine-свип */
+@keyframes shine-sweep {
+  from {
+    transform: translateX(0) skewX(-16deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(420%) skewX(-16deg);
+    opacity: 0;
+  }
+}
+
+.card:hover .card__shine {
+  animation: shine-sweep 600ms var(--ease-out) 1;
+}
+
+/* ----------------------------------------------------- добавление в корзину */
+@keyframes card-press {
+  0% {
+    transform: scale(0.985);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.card.is-pressed .card__inner {
+  animation: card-press var(--dur) var(--ease-spring) 1;
+}
+
+.fly-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--grad-accent-soft);
+  box-shadow: 0 0 18px rgba(124, 92, 255, 0.75);
+  pointer-events: none;
+}
+
+/* -------------------------------------------------- 9. курсор-спотлайт */
+.spotlight {
+  /* позиция приходит из JS через переменные: инлайн-стилей в разметке нет */
+  transform: translate3d(var(--sx, -999px), var(--sy, -999px), 0);
+}
+
+.spotlight {
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.spotlight.is-live {
+  opacity: 1;
+}
+
+/* ---------------------------------------- магнитная кнопка «В корзину» */
+.add {
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+}
+
+.card.is-tilting .card__inner {
+  will-change: transform;
+}
+
+/* ------------------------------------------------------ 10. скелетоны */
+@keyframes shimmer {
+  from {
+    background-position: 140% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+.skeleton__art,
+.skeleton__line,
+.skeleton__foot {
+  animation: shimmer 1.15s linear infinite;
+}
+
+.skeleton {
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.grid--skeleton.is-done {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+/* ----------------------------------------- 8. фильтр: выход и вход карточек */
+.card.is-exiting .card__inner {
+  transform: scale(0.96);
+  opacity: 0;
+}
+
+.card.is-entering .card__inner {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.card.is-flipping {
+  will-change: transform;
+}
+
+/* =====================================================================
+   12. prefers-reduced-motion: ничего не двигается, контент виден сразу
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .motion-ready .card,
+  .motion-ready .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .card__inner {
+    transform: none !important;
+  }
+
+  .card:hover .card__art-svg,
+  .card:focus-within .card__art-svg {
+    transform: scale(1.02);
+  }
+
+  .card__glare,
+  .card__shine,
+  .spotlight,
+  .fly-dot {
+    display: none !important;
+  }
+
+  .card:hover .card__cat,
+  .card:hover .card__name,
+  .card:hover .price,
+  .card:hover .add {
+    transform: none;
+  }
+
+  .skeleton__art,
+  .skeleton__line,
+  .skeleton__foot {
+    animation: none;
+  }
+}
